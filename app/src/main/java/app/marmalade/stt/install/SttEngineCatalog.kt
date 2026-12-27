@@ -789,6 +789,26 @@ object SttEngineCatalog {
             )
         },
 
+        // Whisper Base multilingual INT8 (MIT; independently hosted in this fork's engines repo).
+        githubRelease("louay0khaled/marmalade-stt-engines", "v27").let { base ->
+            SttEngineDescriptor(
+                id = WHISPER_BASE,
+                displayName = "Whisper Base INT8",
+                description = R.string.engine_desc_whisper_turbo,
+                family = EngineFamily.WHISPER,
+                languages = listOf("mul"),
+                licenseId = "MIT",
+                licenseKey = "openai-whisper",
+                livePartials = false,
+                languageOptions = LanguageOptions(WHISPER_TURBO_HINTS, LanguageOptions.AUTO),
+                files = listOf(
+                    asset(FileRole.ENCODER, base, WHISPER_BASE, "base-encoder.int8.onnx", "0b8fb1304b6109976038efff5ace81720e00386f3ff6b54ee8c75291ca0a1e11", 29_120_534L),
+                    asset(FileRole.DECODER, base, WHISPER_BASE, "base-decoder.int8.onnx", "9759d217388a01b3a4c7c15533201067b48ae819c4daafc8624e64b9409dc02d", 130_672_026L),
+                    asset(FileRole.TOKENS, base, WHISPER_BASE, "base-tokens.txt", "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126", 816_730L),
+                ),
+            )
+        },
+
         // ---- Developer engines: IBM, retired (#240) ---------------------------------
         // The community int8 export (#26 checked its hash, WER and speed against our own export,
         // `tools/asr-bench/granite/export_onnx.py`): Apache-2.0, with its conversion scripts.
@@ -1003,6 +1023,7 @@ object SttEngineCatalog {
     const val CANARY_180M = "canary-180m-flash"
     const val CANARY_1B_V2 = "canary-1b-v2"
     const val WHISPER_TURBO = "whisper-turbo"
+    const val WHISPER_BASE = "whisper-base"
     const val GRANITE = "granite-speech-5-470m"
     const val QWEN3 = "qwen3-asr-0-6b"
     const val OMNILINGUAL = "omnilingual-300m-ctc-v2"
