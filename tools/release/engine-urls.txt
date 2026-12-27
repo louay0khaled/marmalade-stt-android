@@ -69,3 +69,6 @@ https://github.com/maxwhipw/marmalade-stt-engines/releases/download/v26/kulak-td
 https://github.com/maxwhipw/marmalade-stt-engines/releases/download/v26/kulak-tdt-decoder.int8.onnx 3955864
 https://github.com/maxwhipw/marmalade-stt-engines/releases/download/v26/kulak-tdt-joiner.int8.onnx 1247562
 https://github.com/maxwhipw/marmalade-stt-engines/releases/download/v26/kulak-tdt-tokens.txt 10138
+https://github.com/louay0khaled/marmalade-stt-engines/releases/download/v27/whisper-base-base-encoder.int8.onnx 29120534
+https://github.com/louay0khaled/marmalade-stt-engines/releases/download/v27/whisper-base-base-decoder.int8.onnx 130672026
+https://github.com/louay0khaled/marmalade-stt-engines/releases/download/v27/whisper-base-base-tokens.txt 816730
